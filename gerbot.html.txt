@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>GerBot Rendelés</title>
+<style>
+body,html{margin:0;padding:0;height:100%;width:100%;font-family:Arial,sans-serif;background:#222;color:#fff;display:flex;justify-content:center;align-items:center}
+.container{width:100%;max-width:500px;padding:20px;background:rgba(0,0,0,.7);border-radius:10px;text-align:center}
+h1{margin-bottom:20px}
+select,button,input{width:100%;padding:10px;margin-top:10px;border-radius:5px;border:none}
+button{background:#28a745;color:#fff;cursor:pointer;margin-top:15px}
+button:hover{background:#218838}
+.message{margin-top:15px;color:lightgreen;font-weight:bold}
+footer{margin-top:20px;font-size:14px;text-align:center}
+#admin-login{display:none;position:fixed;top:30%;left:50%;transform:translateX(-50%);background:#fff;padding:20px;border:1px solid #ccc;box-shadow:0 0 10px rgba(0,0,0,.5);color:#000}
+#admin-login input{width:100%;margin-top:5px;padding:5px}
+</style>
+</head>
+<body>
+
+<div class="container" id="userPanel">
+<h1>🤖 GerBot Rendelés</h1>
+<form id="orderForm">
+<select id="color" required>
+<option value="">-- válassz színt --</option>
+<option value="piros">Piros</option>
+<option value="kék">Kék</option>
+<option value="zöld">Zöld</option>
+</select>
+<select id="size" required>
+<option value="">-- válassz méretet --</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+</select>
+<button type="submit">Rendelés leadása</button>
+</form>
+<div class="message" id="message"></div>
+<a href="#" id="admin-link" style="display:block;margin-top:15px;color:gray;text-decoration:none;">bejelentkezés adminként</a>
+<div id="admin-login">
+<h3>Admin bejelentkezés</h3>
+<input type="text" placeholder="Felhasználónév"><br>
+<input type="password" placeholder="Jelszó"><br>
+<button>Belépés</button>
+</div>
+<div style="margin-top:15px;font-size:12px;color:lightgray;">Feliratok a GerBot közösségétől</div>
+</div>
+
+<footer>
+<p>© 2025 GerBot | Powered by ChatGPT</p>
+</footer>
+
+<script>
+const orderForm=document.getElementById("orderForm"),message=document.getElementById("message"),adminLink=document.getElementById("admin-link"),adminLogin=document.getElementById("admin-login");
+let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+orderForm.addEventListener("submit",e=>{e.preventDefault();const c=document.getElementById("color").value,s=document.getElementById("size").value;if(!c||!s){message.textContent="Kérlek válassz színt és méretet!";return}orders.push({color:c,size:s,id:Date.now()});localStorage.setItem("orders",JSON.stringify(orders));message.textContent="✅ Rendelés sikeresen leadva!";orderForm.reset();setTimeout(()=>{message.textContent=""},5000)});
+adminLink.onclick=e=>{e.preventDefault();adminLogin.style.display="block"};
+</script>
+
+</body>
+</html>
